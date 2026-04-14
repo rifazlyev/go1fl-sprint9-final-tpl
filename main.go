@@ -40,7 +40,6 @@ func maximum(data []int) int {
 		}
 	}
 	return maxNum
-
 }
 
 // maxChunks returns the maximum number of elements in a chunks.
@@ -54,22 +53,12 @@ func maxChunks(data []int) int {
 
 	wg := sync.WaitGroup{}
 
-	findingMax := func(data []int) int {
-		maxNum := data[0]
-		for _, v := range data[1:] {
-			if v > maxNum {
-				maxNum = v
-			}
-		}
-		return maxNum
-	}
-
 	maxSlice := make([]int, CHUNKS)
 	sizeOfSlice := len(data) / CHUNKS
 
 	//Кейс если длина слайса меньше кол-ва CHUNKS
 	if sizeOfSlice == 0 {
-		return findingMax(data)
+		return maximum(data)
 	}
 
 	for i := 0; i < CHUNKS; i++ {
@@ -88,12 +77,12 @@ func maxChunks(data []int) int {
 
 		go func(chunkSlice []int, index int) {
 			defer wg.Done()
-			maxSlice[index] = findingMax(chunkSlice)
+			maxSlice[index] = maximum(chunkSlice)
 		}(chSlice, i)
 	}
 	wg.Wait()
 
-	return findingMax(maxSlice)
+	return maximum(maxSlice)
 }
 
 func main() {
